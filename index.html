@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>West Avalon — Open House Assets</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #F5F2ED;
+    color: #1A1A1A;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* Simple header */
+  .header {
+    background: #1A1A1A;
+    padding: 48px 32px;
+    text-align: center;
+  }
+  .header img {
+    height: 48px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+  .header p {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9B8B4E;
+    margin-top: 8px;
+    font-weight: 400;
+  }
+  .header .date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #ccc;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
+  /* Section */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #d0ccc5;
+  }
+  .section-desc {
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  /* Card */
+  .card {
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s ease;
+  }
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+  }
+  .card-img-wrap {
+    position: relative;
+    background: #1A1A1A;
+  }
+  .card-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .card-dl {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(26,26,26,0.85);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 3px;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .card:hover .card-dl {
+    opacity: 1;
+  }
+  .card-body {
+    padding: 20px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .card-meta {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .card-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .tag {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #F5F2ED;
+    color: #666;
+    border: 1px solid #e0ddd8;
+  }
+  .tag.primary {
+    background: #9B8B4E;
+    color: #fff;
+    border-color: #9B8B4E;
+  }
+
+  /* Flyer showcase */
+  .flyers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .flyers img {
+    width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .flyer-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9B8B4E;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .flyer-dl {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #1A1A1A;
+    text-decoration: none;
+    border-bottom: 1px solid #9B8B4E;
+    padding-bottom: 2px;
+  }
+
+  /* Source files */
+  .sources {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .source {
+    background: #fff;
+    border: 1px solid #e8e5e0;
+    border-radius: 4px;
+    padding: 24px;
+    text-align: center;
+  }
+  .source h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .source p {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 1px;
+  }
+  .source a {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #9B8B4E;
+    text-decoration: none;
+  }
+
+  /* Footer */
+  .footer {
+    background: #1A1A1A;
+    color: #888;
+    padding: 40px 32px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 768px) {
+    .flyers { grid-template-columns: 1fr; }
+    .section { padding: 32px 20px; }
+    .header h1 { font-size: 28px; }
+    .card-dl { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <img src="assets/logo-inline-white.png" alt="West Avalon Stone Masonry Design">
+  <h1>Open House Creative Suite</h1>
+  <p>West Avalon Showroom</p>
+  <p class="date">June 26, 2026 — 4:00 PM – 9:00 PM</p>
+</header>
+
+<!-- Print Flyers -->
+<section class="section">
+  <h2 class="section-title">Print Flyers</h2>
+  <p class="section-desc">Final approved designs — 8.5×11" at 300 DPI</p>
+  <div class="flyers">
+    <div>
+      <p class="flyer-label">Front</p>
+      <img src="assets/flyer-front-final.png" alt="Front Flyer">
+      <a class="flyer-dl" href="assets/flyer-front-final.png" download>Download PNG</a>
+    </div>
+    <div>
+      <p class="flyer-label">Back</p>
+      <img src="assets/flyer-back-final.jpg" alt="Back Flyer">
+      <a class="flyer-dl" href="assets/flyer-back-final.jpg" download>Download JPG</a>
+    </div>
+  </div>
+</section>
+
+<!-- Social Media -->
+<section class="section">
+  <h2 class="section-title">Social Media</h2>
+  <p class="section-desc">Composed for each platform — click to download</p>
+  <div class="grid">
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/instagram-square-front.jpg" alt="Instagram Feed Front">
+        <a class="card-dl" href="assets/instagram-square-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Instagram Feed — Front</h4>
+        <p class="card-meta">1080 × 1080 px</p>
+        <div class="card-tags"><span class="tag primary">Instagram</span><span class="tag">Feed</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/instagram-square-back.jpg" alt="Instagram Feed Back">
+        <a class="card-dl" href="assets/instagram-square-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Instagram Feed — Back</h4>
+        <p class="card-meta">1080 × 1080 px</p>
+        <div class="card-tags"><span class="tag primary">Instagram</span><span class="tag">Feed</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/instagram-story-front.jpg" alt="Instagram Story Front">
+        <a class="card-dl" href="assets/instagram-story-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Instagram Story — Front</h4>
+        <p class="card-meta">1080 × 1920 px</p>
+        <div class="card-tags"><span class="tag primary">Instagram</span><span class="tag">Story</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/instagram-story-back.jpg" alt="Instagram Story Back">
+        <a class="card-dl" href="assets/instagram-story-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Instagram Story — Back</h4>
+        <p class="card-meta">1080 × 1920 px</p>
+        <div class="card-tags"><span class="tag primary">Instagram</span><span class="tag">Story</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/facebook-post-front.jpg" alt="Facebook Front">
+        <a class="card-dl" href="assets/facebook-post-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Facebook Post — Front</h4>
+        <p class="card-meta">1200 × 630 px</p>
+        <div class="card-tags"><span class="tag">Facebook</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/facebook-post-back.jpg" alt="Facebook Back">
+        <a class="card-dl" href="assets/facebook-post-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Facebook Post — Back</h4>
+        <p class="card-meta">1200 × 630 px</p>
+        <div class="card-tags"><span class="tag">Facebook</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/linkedin-post-front.jpg" alt="LinkedIn Front">
+        <a class="card-dl" href="assets/linkedin-post-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">LinkedIn Post — Front</h4>
+        <p class="card-meta">1200 × 627 px</p>
+        <div class="card-tags"><span class="tag">LinkedIn</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/linkedin-post-back.jpg" alt="LinkedIn Back">
+        <a class="card-dl" href="assets/linkedin-post-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">LinkedIn Post — Back</h4>
+        <p class="card-meta">1200 × 627 px</p>
+        <div class="card-tags"><span class="tag">LinkedIn</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/x-twitter-post-front.jpg" alt="X/Twitter Front">
+        <a class="card-dl" href="assets/x-twitter-post-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">X / Twitter — Front</h4>
+        <p class="card-meta">1600 × 900 px</p>
+        <div class="card-tags"><span class="tag">X / Twitter</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/x-twitter-post-back.jpg" alt="X/Twitter Back">
+        <a class="card-dl" href="assets/x-twitter-post-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">X / Twitter — Back</h4>
+        <p class="card-meta">1600 × 900 px</p>
+        <div class="card-tags"><span class="tag">X / Twitter</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/social-square-front.jpg" alt="Social Square Front">
+        <a class="card-dl" href="assets/social-square-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Social Square — Front</h4>
+        <p class="card-meta">1080 × 1080 px</p>
+        <div class="card-tags"><span class="tag">General</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/social-square-back.jpg" alt="Social Square Back">
+        <a class="card-dl" href="assets/social-square-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Social Square — Back</h4>
+        <p class="card-meta">1080 × 1080 px</p>
+        <div class="card-tags"><span class="tag">General</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Email Marketing -->
+<section class="section" style="background:#1A1A1A;">
+  <h2 class="section-title" style="color:#fff;">Email Marketing</h2>
+  <p class="section-desc" style="color:#888;">Sized for email templates — click to download</p>
+  <div class="grid">
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/email-header-front.jpg" alt="Email Header Front">
+        <a class="card-dl" href="assets/email-header-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Header Banner — Front</h4>
+        <p class="card-meta">600 × 200 px</p>
+        <div class="card-tags"><span class="tag primary">Email</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/email-header-back.jpg" alt="Email Header Back">
+        <a class="card-dl" href="assets/email-header-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Header Banner — Back</h4>
+        <p class="card-meta">600 × 200 px</p>
+        <div class="card-tags"><span class="tag primary">Email</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/email-hero-front.jpg" alt="Email Hero Front">
+        <a class="card-dl" href="assets/email-hero-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Hero Banner — Front</h4>
+        <p class="card-meta">600 × 300 px</p>
+        <div class="card-tags"><span class="tag primary">Email</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/email-hero-back.jpg" alt="Email Hero Back">
+        <a class="card-dl" href="assets/email-hero-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Hero Banner — Back</h4>
+        <p class="card-meta">600 × 300 px</p>
+        <div class="card-tags"><span class="tag primary">Email</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/email-fullbody-front.jpg" alt="Email Full Front">
+        <a class="card-dl" href="assets/email-fullbody-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Full Body — Front</h4>
+        <p class="card-meta">600 × 800 px</p>
+        <div class="card-tags"><span class="tag primary">Email</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/email-fullbody-back.jpg" alt="Email Full Back">
+        <a class="card-dl" href="assets/email-fullbody-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Full Body — Back</h4>
+        <p class="card-meta">600 × 800 px</p>
+        <div class="card-tags"><span class="tag primary">Email</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/email-signature-front.jpg" alt="Email Signature Front">
+        <a class="card-dl" href="assets/email-signature-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Signature — Front</h4>
+        <p class="card-meta">300 × 100 px</p>
+        <div class="card-tags"><span class="tag primary">Email</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/email-signature-back.jpg" alt="Email Signature Back">
+        <a class="card-dl" href="assets/email-signature-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Signature — Back</h4>
+        <p class="card-meta">300 × 300 px</p>
+        <div class="card-tags"><span class="tag primary">Email</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Print & Web -->
+<section class="section">
+  <h2 class="section-title">Print & Web</h2>
+  <p class="section-desc">Additional formats for distribution</p>
+  <div class="grid">
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/invitation-5x7-front.jpg" alt="5x7 Invitation Front">
+        <a class="card-dl" href="assets/invitation-5x7-front.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">5×7" Invitation — Front</h4>
+        <p class="card-meta">1500 × 2100 px — 300 DPI</p>
+        <div class="card-tags"><span class="tag">Print</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/invitation-5x7-back.jpg" alt="5x7 Invitation Back">
+        <a class="card-dl" href="assets/invitation-5x7-back.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">5×7" Invitation — Back</h4>
+        <p class="card-meta">1500 × 2100 px — 300 DPI</p>
+        <div class="card-tags"><span class="tag">Print</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/flyer-front-web.jpg" alt="Web Flyer Front">
+        <a class="card-dl" href="assets/flyer-front-web.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Web Flyer — Front</h4>
+        <p class="card-meta">1200 × 1553 px</p>
+        <div class="card-tags"><span class="tag">Web</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="assets/flyer-back-web.jpg" alt="Web Flyer Back">
+        <a class="card-dl" href="assets/flyer-back-web.jpg" download>Download</a>
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">Web Flyer — Back</h4>
+        <p class="card-meta">1200 × 1553 px</p>
+        <div class="card-tags"><span class="tag">Web</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Source Files -->
+<section class="section" style="background:#1A1A1A;">
+  <h2 class="section-title" style="color:#fff;">Source Files</h2>
+  <p class="section-desc" style="color:#888;">Editable masters for future updates</p>
+  <div class="sources">
+    <div class="source">
+      <h4>Front Flyer Vector</h4>
+      <p>west-avalon-front.svg<br>31 KB — Editable vector</p>
+      <a href="assets/west-avalon-front.svg" download>Download SVG</a>
+    </div>
+    <div class="source">
+      <h4>Back Flyer Vector</h4>
+      <p>west-avalon-back.svg<br>30 KB — Editable vector</p>
+      <a href="assets/west-avalon-back.svg" download>Download SVG</a>
+    </div>
+    <div class="source">
+      <h4>Front Print Export</h4>
+      <p>flyer-front-final.png<br>2550 × 3300 — Print ready</p>
+      <a href="assets/flyer-front-final.png" download>Download PNG</a>
+    </div>
+    <div class="source">
+      <h4>Back Print Export</h4>
+      <p>flyer-back-final.jpg<br>2550 × 3300 — Print ready</p>
+      <a href="assets/flyer-back-final.jpg" download>Download JPG</a>
+    </div>
+    <div class="source">
+      <h4>Logo Inline</h4>
+      <p>logo-inline-dark.png + white<br>Real brand logos from website</p>
+      <a href="assets/logo-inline-dark.png" download>Download Dark</a>
+      <a href="assets/logo-inline-white.png" download>Download White</a>
+    </div>
+    <div class="source">
+      <h4>Logo Stacked</h4>
+      <p>logo-stacked-dark.png + white<br>Real brand logos from website</p>
+      <a href="assets/logo-stacked-dark.png" download>Download Dark</a>
+      <a href="assets/logo-stacked-white.png" download>Download White</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>West Avalon Stone Masonry Design — Open House Creative Suite</p>
+  <p style="margin-top:8px;color:#9B8B4E;">June 26, 2026 · 3585 MT Hwy 40 West, Suite C, Columbia Falls, MT</p>
+</footer>
+
+</body>
+</html>
